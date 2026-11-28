@@ -1,0 +1,1 @@
+(function(g){'use strict';const key='bv_baduk_v100_',get=(k,d)=>{try{let x=localStorage.getItem(key+k);return x===null?d:JSON.parse(x);}catch{return d;}},set=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true;}catch{return false;}},remove=k=>{try{localStorage.removeItem(key+k);}catch{}};g.BVBadukStore={get,set,remove};})(window);
