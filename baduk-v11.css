@@ -1,0 +1,96 @@
+/* BADUK V1.1 — board-first, container-aware. Scope: game only. */
+#bv-baduk{container-type:inline-size;container-name:bvbaduk;--bb-offset:88px}
+#bv-baduk #bb-play{padding:10px 12px 12px;scroll-margin-top:var(--bb-offset);min-width:0}
+#bv-baduk #bb-play .bv-over{margin-bottom:2px}
+#bv-baduk #bb-play>h3{margin-bottom:3px}
+#bv-baduk .bv-playlayout{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+#bv-baduk .bv-game{max-width:780px;width:100%;margin:0 auto;min-width:0}
+#bv-baduk .bv-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+#bv-baduk .bv-side .bv-panel{margin:0;padding:9px;min-width:0;border-radius:11px}
+#bv-baduk .bv-side .bv-span{grid-column:1/-1}
+#bv-baduk .bv-panel h4{margin-bottom:3px;font-size:13px}
+#bv-baduk .bv-side p{margin:3px 0}
+#bv-baduk .bv-meter{height:8px;margin:4px 0}
+#bv-baduk .bv-player{padding:4px 8px;gap:7px;margin:4px 0;border-radius:9px;min-height:42px;line-height:1.2}
+#bv-baduk .bv-player .bv-mini{font-size:11px;line-height:1.25}
+#bv-baduk .bv-player>div:last-child{text-align:right}
+#bv-baduk .bv-player-info{font-size:13px;line-height:1.2}
+#bv-baduk .bv-stone{width:24px;height:24px}
+#bv-baduk .bv-clock{font-size:18px;line-height:1.15}
+#bv-baduk .bv-boardframe{margin:4px 0 6px;padding:2px 2px 5px;border-radius:8px;box-shadow:0 3px 7px #38290f30}
+#bv-baduk #bb-board{max-width:none;scroll-margin-top:var(--bb-offset)}
+#bv-baduk .bv-game>.bv-row{gap:5px;margin:4px 0}
+#bv-baduk #bb-turn{font-size:13px;color:var(--ink)}
+#bv-baduk #bb-meta{font-size:11px;background:var(--soft);color:#365546;border-radius:5px;padding:2px 6px}
+#bv-baduk #bb-status{padding:5px 8px;min-height:28px;margin:4px 0;font-size:12px;line-height:1.4;border-radius:7px;border-left:3px solid #78a38c}
+#bv-baduk #bb-status.error{border-left-color:#b44032}
+#bv-baduk .bv-commands{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 0}
+#bv-baduk #bb-play .bv-btn:not(.bv-big){border-radius:11px!important;min-height:39px;padding:6px 7px!important;margin:0 0 1px!important;font-size:12px;box-shadow:0 2px 0 var(--shadow),inset 0 1px 1px #fff8!important;line-height:1.2}
+#bv-baduk #bb-play .bv-btn:active:not(:disabled){translate:0 1px;box-shadow:inset 0 1px 3px #0002!important}
+#bv-baduk #bb-play .bv-btn:disabled{box-shadow:none!important;opacity:.46}
+#bv-baduk #bb-play .bv-btn:not(:disabled):hover{filter:brightness(1.035)}
+#bv-baduk #bb-start{min-height:44px;padding:8px 12px!important}
+#bv-baduk .bv-settings{margin:4px 0 8px;scroll-margin-top:var(--bb-offset)}
+#bv-baduk .bv-settings summary{padding:4px 0;font-size:13px}
+#bv-baduk .bv-settings .bv-grid{gap:6px}
+#bv-baduk .bv-settings select,#bv-baduk .bv-settings input[type=number]{min-height:38px;border-radius:9px!important;padding-top:6px!important;padding-bottom:6px!important;box-shadow:none!important}
+#bv-baduk .bv-settings .bv-field{gap:3px}
+#bv-baduk #bb-result{border:1px solid #c6aa68;background:linear-gradient(135deg,#163d30,#28644d);color:#ffe8b0;font-size:clamp(16px,2.4cqw,22px);font-weight:850;padding:13px;text-align:center;border-radius:12px;scroll-margin-top:var(--bb-offset)}
+#bv-baduk #bb-result-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 8px}
+#bv-baduk #bb-scorebox,#bv-baduk #bb-replaybox,#bv-baduk #bb-hub,#bv-baduk #bb-daily{scroll-margin-top:var(--bb-offset)}
+#bv-baduk #bb-play .bv-mini{overflow-wrap:normal;word-break:keep-all}
+#bv-baduk .bv-v11-version{display:inline-block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:6px}
+#bv-baduk .bv-v11-extra{margin:7px 0;border-top:1px solid var(--line);padding-top:4px}
+#bv-baduk .bv-v11-extra summary{font-size:12px}
+#bv-baduk.motion-off .bv-pulse{animation:none!important}
+@container bvbaduk (min-width: 840px){
+ #bv-baduk .bv-playlayout{grid-template-columns:minmax(0,1fr) clamp(205px,23cqw,250px);gap:12px}
+ #bv-baduk .bv-side{grid-template-columns:minmax(0,1fr)}
+ #bv-baduk .bv-side .bv-span{grid-column:auto}
+ #bv-baduk .bv-commands{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #bv-baduk #bb-play .bv-btn:not(.bv-big){min-height:36px}
+}
+@container bvbaduk (min-width: 560px) and (max-width: 839px){
+ #bv-baduk .bv-side{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bv-baduk .bv-side .bv-span{grid-column:auto}
+ #bv-baduk .bv-commands{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container bvbaduk (max-width: 559px){
+ #bv-baduk #bb-play{padding:7px 6px 9px;border-radius:12px}
+ #bv-baduk .bv-playlayout{gap:7px}
+ #bv-baduk #bb-play .bv-btn:not(.bv-big){min-height:44px;font-size:12px;padding:5px 4px!important}
+ #bv-baduk .bv-side .bv-panel{padding:8px}
+ #bv-baduk .bv-player{min-height:38px;padding:4px 6px}
+ #bv-baduk .bv-settings .bv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container bvbaduk (max-width: 335px){#bv-baduk .bv-side{grid-template-columns:1fr}#bv-baduk .bv-side .bv-span{grid-column:auto}#bv-baduk #bb-play .bv-btn:not(.bv-big){font-size:11px}}
+/* No container queries: safe board-first single column fallback. */
+@media(prefers-reduced-motion:reduce){#bv-baduk .bv-pulse{animation:none!important}#bv-baduk *{scroll-behavior:auto!important;transition:none!important}}
+/* Pair the player strips on medium/wide screens: one row instead of two. */
+@container bvbaduk (min-width:560px){
+ #bv-baduk .bv-game{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;align-items:start}
+ #bv-baduk .bv-game>*{grid-column:1/-1;min-width:0}
+ #bv-baduk #bb-black-player{grid-column:1;grid-row:1}
+ #bv-baduk #bb-white-player{grid-column:2;grid-row:1}
+ #bv-baduk .bv-game>.bv-boardframe{grid-row:2}
+}
+/* Wide desktop: allow room for the controls below the board. */
+@container bvbaduk (min-width:840px){
+ #bv-baduk .bv-playlayout{grid-template-columns:minmax(0,clamp(530px,calc(100dvh - 280px),760px)) clamp(205px,23cqw,250px);justify-content:center}
+ #bv-baduk .bv-game{max-width:100%}
+}
+/* Landscape phones: avoid a huge square taller than two screens. */
+@media (orientation:landscape) and (max-height:520px){
+ @container bvbaduk (min-width:620px){
+  #bv-baduk .bv-playlayout{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:10px}
+  #bv-baduk .bv-game{max-width:clamp(340px,calc(100dvh - 36px),480px)}
+  #bv-baduk .bv-side{grid-template-columns:minmax(0,1fr)}
+  #bv-baduk .bv-side .bv-span{grid-column:auto}
+  #bv-baduk .bv-commands{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #bv-baduk .bv-player{gap:4px;padding:4px}
+  #bv-baduk .bv-player .bv-mini{font-size:10px}
+  #bv-baduk .bv-player-info{font-size:11px}
+  #bv-baduk .bv-stone{width:18px;height:18px}
+  #bv-baduk .bv-clock{font-size:15px}
+ }
+}
